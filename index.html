@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio | Guadalupe Isabel Cambranis</title>
+  <meta name="description" content="Portafolio de evidencias de Guadalupe Isabel Cambranis Arellano: administración, soporte técnico, Python, AWS y ciberseguridad básica." />
+  <style>
+    :root{
+      --bg:#fff4fb;
+      --pink:#ff8ac6;
+      --pink2:#ffd1e8;
+      --hot:#ff5dad;
+      --purple:#7d4ca5;
+      --purple2:#4b2a63;
+      --cream:#fffdf5;
+      --line:#4a2a5f;
+      --shadow:#6b3e8d;
+      --blue:#9ee7ff;
+      --yellow:#fff0a8;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color:var(--purple2);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255,138,198,.55), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(157,231,255,.45), transparent 27%),
+        radial-gradient(circle at 70% 90%, rgba(188,143,255,.35), transparent 34%),
+        linear-gradient(180deg,#fff4fb,#fffafc 45%,#f7efff);
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed; inset:0; z-index:-2; opacity:.45;
+      background-image:
+        linear-gradient(rgba(255,124,190,.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,124,190,.35) 1px, transparent 1px);
+      background-size:32px 32px;
+    }
+    body:after{
+      content:"✦  ✧  ♡  ✦  ✧  ♡  ✦";
+      position:fixed; left:-5%; top:18%;
+      width:110%; z-index:-1;
+      color:rgba(125,76,165,.17);
+      font-size:42px; letter-spacing:42px;
+      transform:rotate(-8deg);
+      pointer-events:none;
+    }
+    a{color:inherit}
+    .container{width:min(1120px,92%); margin:auto}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      background:rgba(255,244,251,.88);
+      backdrop-filter:blur(10px);
+      border-bottom:4px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 0;
+    }
+    .brand{
+      font-family: "Courier New", monospace;
+      font-weight:900; font-size:16px;
+      background:var(--cream);
+      border:3px solid var(--line);
+      padding:8px 12px;
+      box-shadow:4px 4px 0 var(--pink);
+    }
+    .nav-links{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end}
+    .nav-links a{
+      text-decoration:none; font-family:"Courier New", monospace;
+      font-weight:700; font-size:13px;
+      border:3px solid var(--line); background:var(--pink2);
+      padding:8px 10px; box-shadow:3px 3px 0 var(--shadow);
+      transition:.2s;
+    }
+    .nav-links a:hover{transform:translateY(-3px); background:var(--pink)}
+    .hero{
+      min-height:92vh; display:grid; grid-template-columns:1.15fr .85fr;
+      gap:34px; align-items:center; padding:70px 0;
+    }
+    .label{
+      display:inline-flex; align-items:center; gap:8px;
+      border:4px solid var(--line); background:var(--cream);
+      font-family:"Courier New", monospace; font-weight:900;
+      padding:10px 14px; box-shadow:5px 5px 0 var(--pink);
+      margin-bottom:20px;
+    }
+    h1{
+      font-family:"Courier New", monospace;
+      font-size:clamp(38px,7vw,78px);
+      line-height:.95; margin:0;
+      color:var(--purple2);
+      text-shadow:4px 4px 0 #ffd1e8;
+    }
+    h1 span{color:var(--hot)}
+    .subtitle{
+      font-size:clamp(17px,2vw,22px);
+      line-height:1.7; max-width:680px; margin:24px 0;
+    }
+    .btns{display:flex; flex-wrap:wrap; gap:15px; margin-top:28px}
+    .pixel-btn{
+      display:inline-flex; align-items:center; gap:9px;
+      text-decoration:none; cursor:pointer;
+      border:4px solid var(--line); background:var(--hot);
+      color:white; font-family:"Courier New", monospace;
+      font-weight:900; padding:13px 18px;
+      box-shadow:7px 7px 0 var(--line);
+      transition:.18s;
+    }
+    .pixel-btn.secondary{background:var(--cream); color:var(--purple2)}
+    .pixel-btn:hover{transform:translate(-2px,-4px); box-shadow:10px 10px 0 var(--line)}
+    .window{
+      border:4px solid var(--line);
+      background:var(--pink2);
+      box-shadow:10px 10px 0 var(--shadow);
+      margin:22px 0;
+      opacity:0; transform:translateY(42px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .window.show{opacity:1; transform:translateY(0)}
+    .titlebar{
+      display:flex; justify-content:space-between; align-items:center;
+      background:linear-gradient(90deg,var(--purple),#b66ac2);
+      color:white; border-bottom:4px solid var(--line);
+      padding:9px 12px; font-family:"Courier New", monospace; font-weight:900;
+      letter-spacing:1px;
+    }
+    .controls{display:flex; gap:5px}
+    .control{
+      height:22px; width:22px; display:grid; place-items:center;
+      border:3px solid var(--line); background:var(--cream);
+      color:var(--line); font-size:12px; line-height:1;
+    }
+    .control.close{background:var(--hot); color:white}
+    .window-body{padding:24px}
+    .monitor{transform:rotate(1.5deg); position:relative}
+    .screen{
+      border:4px solid var(--line); background:#2d183c; color:#ffd1e8;
+      min-height:270px; padding:24px; box-shadow:inset 0 0 0 6px #5d3475;
+      font-family:"Courier New", monospace;
+    }
+    .typing{font-size:22px; font-weight:900; line-height:1.6}
+    .blink{animation:blink .9s infinite}
+    @keyframes blink{50%{opacity:0}}
+    .screen .mini{
+      margin-top:20px; border:3px solid #ffd1e8; background:#4a2a5f;
+      padding:12px; color:white;
+    }
+    .stand{width:120px; height:45px; background:var(--pink2); border:4px solid var(--line); border-top:0; margin:auto}
+    .base{width:220px; height:28px; background:var(--pink); border:4px solid var(--line); margin:auto; box-shadow:6px 6px 0 var(--shadow)}
+    section{padding:60px 0}
+    h2{
+      font-family:"Courier New", monospace; font-size:clamp(28px,4vw,46px);
+      margin:0 0 18px; text-shadow:3px 3px 0 #ffd1e8;
+    }
+    p{line-height:1.75}
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+    .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+    .card{
+      border:4px solid var(--line); background:var(--cream);
+      padding:20px; box-shadow:7px 7px 0 var(--pink);
+      transition:.2s; min-height:230px;
+    }
+    .card:hover{transform:translateY(-8px) rotate(-1deg); box-shadow:10px 10px 0 var(--shadow)}
+    .tag{
+      display:inline-block; border:3px solid var(--line); background:var(--yellow);
+      padding:6px 9px; font-family:"Courier New", monospace;
+      font-weight:900; font-size:13px; margin-bottom:12px;
+    }
+    .evidence-status{
+      display:inline-block;
+      margin-top:8px;
+      border:3px solid var(--line);
+      background:var(--pink2);
+      padding:7px 9px;
+      font-family:"Courier New", monospace;
+      font-weight:900;
+      font-size:13px;
+    }
+    .skills{display:flex; flex-wrap:wrap; gap:12px}
+    .skill{
+      border:4px solid var(--line); background:white;
+      padding:10px 13px; box-shadow:4px 4px 0 var(--pink);
+      font-family:"Courier New", monospace; font-weight:900;
+      cursor:pointer; transition:.18s;
+    }
+    .skill:hover,.skill.active{background:var(--hot); color:white; transform:scale(1.06)}
+    .timeline{display:grid; gap:18px}
+    .timeline-item{
+      border-left:8px solid var(--hot);
+      background:var(--cream); border-top:4px solid var(--line); border-right:4px solid var(--line); border-bottom:4px solid var(--line);
+      padding:18px; box-shadow:6px 6px 0 var(--pink);
+    }
+    .timeline-item h3{margin:0 0 6px; font-family:"Courier New", monospace}
+    ul{padding-left:22px; line-height:1.8}
+    .contact-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+    .contact-card{
+      text-decoration:none; text-align:center;
+      border:4px solid var(--line); background:var(--cream);
+      padding:18px 12px; box-shadow:6px 6px 0 var(--pink);
+      font-family:"Courier New", monospace; font-weight:900;
+      transition:.2s;
+    }
+    .contact-card:hover{background:var(--pink); color:white; transform:translateY(-6px)}
+    .personal{
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:28px;
+      align-items:center;
+    }
+    .photo-frame{
+      border:4px solid var(--line);
+      background:var(--cream);
+      padding:14px;
+      box-shadow:8px 8px 0 var(--pink);
+      transform:rotate(-2deg);
+    }
+    .photo-frame img{
+      width:100%;
+      aspect-ratio:1/1;
+      object-fit:cover;
+      border:4px solid var(--line);
+      display:block;
+      background:var(--pink2);
+    }
+    .hobby-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:22px;
+    }
+    .hobby{
+      border:4px solid var(--line);
+      background:white;
+      padding:16px;
+      text-align:center;
+      font-family:"Courier New", monospace;
+      font-weight:900;
+      box-shadow:5px 5px 0 var(--pink);
+    }
+    .hobby span{
+      display:block;
+      font-size:30px;
+      margin-bottom:8px;
+    }
+    .footer{
+      border-top:4px solid var(--line); background:var(--purple);
+      color:white; text-align:center; padding:26px; font-family:"Courier New", monospace;
+    }
+    .small{font-size:14px; opacity:.9}
+    @media(max-width:850px){
+      .hero,.grid-2,.personal{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr 1fr}
+      .nav-inner{align-items:flex-start; flex-direction:column}
+    }
+    @media(max-width:620px){
+      .hobby-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      .contact-grid{grid-template-columns:1fr}
+      .window-body{padding:18px}
+      .nav-links a{font-size:12px}
+      .hero{padding-top:40px}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">♡ Guadalupe.exe</div>
+      <div class="nav-links">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#evidencias">Evidencias</a>
+        <a href="#cv">CV</a>
+        <a href="#personal">Personal</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container hero">
+    <div>
+      <div class="label">✦ PORTAFOLIO WEB · CONOCEME ;D</div>
+      <h1>Guadalupe Isabel <span>Cambranis Arellano</span></h1>
+      <p class="subtitle">
+        Ingeniería en Sistemas Computacionales · Administración · Recursos Materiales · Soporte técnico · Python · AWS Cloud · Ciberseguridad básica.
+      </p>
+      <div class="btns">
+        <a class="pixel-btn" href="#evidencias">💗 Ver evidencias</a>
+        <a class="pixel-btn secondary" href="#cv">📄 Ver CV</a>
+        <a class="pixel-btn secondary" href="mailto:guadalupeisabelcambranis@gmail.com">✉ Contactarme</a>
+      </div>
+    </div>
+
+    <div class="monitor">
+      <div class="screen">
+        <div class="typing">
+          C:\PORTAFOLIO&gt; iniciar<br>
+          cargando evidencias... <span class="blink">█</span>
+        </div>
+        <div class="mini">
+          Perfil: organizada, responsable, creativa y orientada a resultados.
+        </div>
+      </div>
+      <div class="stand"></div>
+      <div class="base"></div>
+    </div>
+  </header>
+
+  <section id="sobre-mi" class="container">
+    <div class="window reveal">
+      <div class="titlebar"><span>SOBRE_MI.TXT</span><div class="controls"><span class="control">_</span><span class="control">□</span><span class="control close">×</span></div></div>
+      <div class="window-body">
+        <h2>Sobre mí</h2>
+        <p>
+          Soy egresada de Ingeniería en Sistemas Computacionales con experiencia administrativa en el área de Recursos Materiales.
+          Me especializo en control de inventarios, archivo, documentación, reportes administrativos y apoyo en procesos de control patrimonial.
+        </p>
+        <p>
+          También cuento con conocimientos de soporte técnico básico, mantenimiento preventivo, formateo de equipos y actualmente estoy fortaleciendo mi perfil en Python, AWS Cloud Practitioner y ciberseguridad básica.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia" class="container">
+    <div class="grid-2">
+      <div class="window reveal">
+        <div class="titlebar"><span>EXPERIENCIA.DOC</span><div class="controls"><span class="control">_</span><span class="control">□</span><span class="control close">×</span></div></div>
+        <div class="window-body">
+          <h2>Experiencia</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>Administrativa – Recursos Materiales</h3>
+              <strong>DIF Municipal de Coatzacoalcos</strong>
+              <p class="small">Enero 2020 — Febrero 2026</p>
+              <ul>
+                <li>Control y actualización de inventarios institucionales.</li>
+                <li>Organización y resguardo de documentación administrativa.</li>
+                <li>Elaboración de reportes internos y mensuales.</li>
+                <li>Apoyo en procesos de control patrimonial.</li>
+                <li>Validación de facturas, notas y documentación soporte.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="window reveal">
+        <div class="titlebar"><span>HABILIDADES.BAT</span><div class="controls"><span class="control">_</span><span class="control">□</span><span class="control close">×</span></div></div>
+        <div class="window-body">
+          <h2>Habilidades</h2>
+          <div class="skills" id="skills">
+            <button class="skill active">Excel</button>
+            <button class="skill">Word</button>
+            <button class="skill">PowerPoint</button>
+            <button class="skill">Google Workspace</button>
+            <button class="skill">Inventarios</button>
+            <button class="skill">Archivo</button>
+            <button class="skill">Python</button>
+            <button class="skill">GitHub</button>
+            <button class="skill">AWS</button>
+            <button class="skill">Soporte técnico</button>
+          </div>
+          <p id="skillText"><strong>Excel:</strong> control de inventarios, bases de datos, reportes y organización de información.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidencias" class="container">
+    <div class="window reveal">
+      <div class="titlebar"><span>EVIDENCIAS</span><div class="controls"><span class="control">_</span><span class="control">□</span><span class="control close">×</span></div></div>
+      <div class="window-body">
+        <h2>Proyectos y evidencias</h2>
+        <p>
+          Estas evidencias representan áreas de experiencia y aprendizaje. Por confidencialidad, no se publican datos internos, inventarios reales ni información de mi empleo anterior.
+        </p>
+        <div class="cards">
+          <article class="card">
+            <span class="tag">Administración</span>
+            <h3>Control de inventarios</h3>
+            <p>Experiencia en registro, organización y seguimiento de bienes muebles e inmuebles, cuidando la confidencialidad de la información institucional.</p>
+            <span class="evidence-status">Evidencia descriptiva</span>
+          </article>
+          <article class="card">
+            <span class="tag">Documentación</span>
+            <h3>Reportes administrativos</h3>
+            <p>Elaboración de reportes internos, comprobaciones mensuales, control de documentación y apoyo en procesos administrativos.</p>
+            <span class="evidence-status">Experiencia comprobable</span>
+          </article>
+          <article class="card">
+            <span class="tag">Sistemas</span>
+            <h3>Soporte técnico básico</h3>
+            <p>Conocimientos en mantenimiento preventivo, formateo de equipos, revisión básica y apoyo técnico a usuarios.</p>
+            <span class="evidence-status">Área técnica</span>
+          </article>
+          <article class="card">
+            <span class="tag">Python</span>
+            <h3>Automatización inicial</h3>
+            <p>Prácticas con lógica de programación, scripts básicos, organización de datos y proyectos de aprendizaje.</p>
+            <span class="evidence-status">En desarrollo</span>
+          </article>
+          <article class="card">
+            <span class="tag">AWS</span>
+            <h3>AWS Cloud Practitioner</h3>
+            <p>Formación en servicios de nube, fundamentos de AWS, seguridad, precios y conceptos básicos de infraestructura cloud.</p>
+            <span class="evidence-status">En formación</span>
+          </article>
+          <article class="card">
+            <span class="tag">Seguridad</span>
+            <h3>Ciberseguridad básica</h3>
+            <p>Interés y aprendizaje en buenas prácticas de seguridad, protección de datos, phishing y prevención de riesgos digitales.</p>
+            <span class="evidence-status">Aprendizaje continuo</span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cv" class="container">
+    <div class="window reveal">
+      <div class="titlebar"><span>CURRICULUM_VITAE</span><div class="controls"><span class="control">_</span><span class="control">□</span><span class="control close">×</span></div></div>
+      <div class="window-body">
+        <h2>Mi CV</h2>
+        <p>
+          Puedes descargar mi CV y revisar mi perfil profesional, experiencia administrativa, habilidades técnicas y formación.
+        </p>
+        <div class="btns">
+          <a class="pixel-btn" href="CV_GUADALUPE_ISABEL_CAMBRANIS.pdf" target="_blank">📄 Abrir CV</a>
+          <a class="pixel-btn secondary" href="https://github.com/guadalupeisabelcambranis-wq" target="_blank">💻 GitHub</a>
+          <a class="pixel-btn secondary" href="https://www.linkedin.com/in/guadalupe-isabel-cambranis-arellano-82aa361a3/" target="_blank">🔗 LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="personal" class="container">
+    <div class="window reveal">
+      <div class="titlebar"><span>MAS_SOBRE_MI.JPG</span><div class="controls"><span class="control">_</span><span class="control">□</span><span class="control close">×</span></div></div>
+      <div class="window-body personal">
+        <div class="photo-frame">
+          <img src="foto-perfil.jpg" alt="Foto de Guadalupe Isabel Cambranis" />
+        </div>
+        <div>
+          <h2>Más sobre mí</h2>
+          <p>
+            Además de mi crecimiento profesional, disfruto actividades que reflejan mi lado creativo, tranquilo y curioso.
+            Me gusta aprender cosas nuevas, cuidar mi espacio personal y dedicar tiempo a lo que me inspira.
+          </p>
+          <div class="hobby-grid">
+            <div class="hobby"><span>📚</span>Leer</div>
+            <div class="hobby"><span>🎮</span>Jugar videojuegos</div>
+            <div class="hobby"><span>🐾</span>Tiempo de calidad con mis mascotas, tengo 3 hermosos perritos y 11 gatitos </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="container">
+    <div class="window reveal">
+      <div class="titlebar"><span>CONTACTO.MSG</span><div class="controls"><span class="control">_</span><span class="control">□</span><span class="control close">×</span></div></div>
+      <div class="window-body">
+        <h2>Contacto</h2>
+        <p>Estoy abierta a oportunidades como auxiliar administrativo, auxiliar de sistemas, soporte técnico inicial y áreas tecnológicas en crecimiento.</p>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:guadalupeisabelcambranis@gmail.com">✉ Correo</a>
+          <a class="contact-card" href="https://wa.me/529212670524" target="_blank">☏ WhatsApp</a>
+          <a class="contact-card" href="https://github.com/guadalupeisabelcambranis-wq" target="_blank">⌘ GitHub</a>
+          <a class="contact-card" href="https://www.linkedin.com/in/guadalupe-isabel-cambranis-arellano-82aa361a3/" target="_blank">in LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Hecho con amor 💗 · Portafolio de evidencias · Guadalupe Isabel Cambranis Arellano
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add('show'); }
+      });
+    }, {threshold: .16});
+    reveals.forEach(el => observer.observe(el));
+
+    const skillDescriptions = {
+      "Excel":"control de inventarios, bases de datos, reportes y organización de información.",
+      "Word":"elaboración de reportes administrativos, formatos y documentación formal.",
+      "PowerPoint":"presentaciones visuales, organización de información y comunicación de ideas.",
+      "Google Workspace":"uso de Drive, Docs, Sheets y organización digital de archivos.",
+      "Inventarios":"registro, actualización y control de bienes muebles e inmuebles.",
+      "Archivo":"resguardo, clasificación y localización de documentación física y digital.",
+      "Python":"lógica de programación, scripts básicos y automatización inicial.",
+      "GitHub":"organización de evidencias, repositorios y publicación de proyectos.",
+      "AWS":"fundamentos de nube, servicios principales y preparación Cloud Practitioner.",
+      "Soporte técnico":"diagnóstico básico, mantenimiento preventivo y apoyo a usuarios."
+    };
+
+    document.querySelectorAll('.skill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.skill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('skillText').innerHTML = `<strong>${btn.textContent}:</strong> ${skillDescriptions[btn.textContent]}`;
+      });
+    });
+  </script>
+</body>
+</html>
